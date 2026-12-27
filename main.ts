@@ -1,6 +1,7 @@
-// Entry for the make.fun "Boost make.fun on X" daily post race.
-// The entry itself is the list of X post addresses in POSTS.json; this
-// program only copies that file to the output directory and exits 0.
+// Entry for the make.fun "Boost make.fun's newest posts on X" daily race
+// (boost-x-daily-20261226-2000). The entry itself is the list of X post
+// addresses in POSTS.json; this program validates that list, copies it to
+// the output directory and exits 0. Nothing it writes is scored.
 import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -19,6 +20,11 @@ for (const address of entry.posts) {
     console.error(`Not an X post address: ${address}`);
     process.exit(1);
   }
+}
+
+if (new Set(entry.posts).size !== entry.posts.length) {
+  console.error("POSTS.json lists the same post address twice");
+  process.exit(1);
 }
 
 mkdirSync(outputDir, { recursive: true });
